@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554"><meta name="description" content="School safety records demo PWA">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>School Safety System</title>
+</head>
+<body>
+<header class="top">
+  <div><div class="brand">🏫 School Safety</div><small>Surveillance &amp; Safety Record System</small></div>
+  <button id="installBtn" class="install hidden">Install app</button>
+</header>
+<main id="app" class="wrap">
+  <section id="loginView" class="login panel">
+    <div class="emoji">🏫</div><h1>School Safety System</h1>
+    <p class="muted">Local demo workspace</p>
+    <label>Demo PIN<input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter demo PIN"></label>
+    <button id="loginBtn" class="primary wide">Open dashboard</button>
+    <p class="hint">Demo PIN: <b>1234</b>. This PIN is only a casual screen lock, not strong security.</p>
+  </section>
+  <section id="mainView" class="hidden">
+    <div class="welcome"><div><h1 id="pageTitle">Dashboard</h1><p class="muted">Records stored on this device</p></div><button id="lockBtn" class="secondary">Lock</button></div>
+    <nav class="tabs">
+      <button data-page="dashboard" class="active">Home</button><button data-page="visitors">Visitors</button><button data-page="logs">Entry/Exit</button><button data-page="incidents">Incidents</button><button data-page="cameras">Cameras</button>
+    </nav>
+    <section id="page-dashboard" class="page">
+      <div class="cards">
+        <article class="stat"><span>Visitors</span><strong id="visitorCount">0</strong></article>
+        <article class="stat"><span>Entry / Exit</span><strong id="logCount">0</strong></article>
+        <article class="stat"><span>Incidents</span><strong id="incidentCount">0</strong></article>
+        <article class="stat"><span>Demo cameras</span><strong>4</strong></article>
+      </div>
+      <div class="panel"><h2>Recent activity</h2><div id="recentList" class="empty">No activity recorded yet.</div></div>
+      <div class="notice">This is a demonstration tool. Do not enter real student personal information. Records are saved only in this browser on this device.</div>
+    </section>
+    <section id="page-visitors" class="page hidden">
+      <div class="panel"><h2>Register visitor</h2>
+        <form id="visitorForm" class="form">
+          <label>Visitor name<input name="name" required maxlength="80"></label>
+          <label>Purpose<input name="purpose" required maxlength="120"></label>
+          <label>Person to meet<input name="person" maxlength="80"></label>
+          <button class="primary">Save visitor</button>
+        </form>
+      </div><div class="panel"><h2>Visitor records</h2><div id="visitorList" class="records"></div></div>
+    </section>
+    <section id="page-logs" class="page hidden">
+      <div class="panel"><h2>Record entry / exit</h2>
+        <form id="logForm" class="form">
+          <label>Person name<input name="name" required maxlength="80"></label>
+          <label>Category<select name="type"><option>Student</option><option>Staff</option><option>Visitor</option></select></label>
+          <label>Event<select name="event"><option>Entry</option><option>Exit</option></select></label>
+          <label>Notes<input name="notes" maxlength="120"></label>
+          <button class="primary">Save record</button>
+        </form>
+      </div><div class="panel"><h2>Entry / exit history</h2><div id="logList" class="records"></div></div>
+    </section>
+    <section id="page-incidents" class="page hidden">
+      <div class="panel"><h2>Report incident</h2>
+        <form id="incidentForm" class="form">
+          <label>Category<input name="category" placeholder="Safety / Maintenance" required maxlength="60"></label>
+          <label>Location<input name="location" required maxlength="80"></label>
+          <label>Reported by<input name="reporter" required maxlength="80"></label>
+          <label>Description<textarea name="description" rows="3" required maxlength="500"></textarea></label>
+          <button class="primary">Submit report</button>
+        </form>
+      </div><div class="panel"><h2>Incident reports</h2><div id="incidentList" class="records"></div></div>
+    </section>
+    <section id="page-cameras" class="page hidden">
+      <div class="panel"><h2>Camera status (simulation)</h2><p class="muted">Illustrative sample statuses only. No camera is connected.</p><div class="camera-grid">
+        <div class="camera"><b>📷 Main Gate</b><span>Online · simulated</span></div>
+        <div class="camera"><b>📷 Reception</b><span>Online · simulated</span></div>
+        <div class="camera"><b>📷 Library Corridor</b><span>Offline · simulated</span></div>
+        <div class="camera"><b>📷 Playground Entrance</b><span>Online · simulated</span></div>
+      </div><div class="notice">No video, audio, face recognition, biometric data or location tracking is collected.</div></div>
+    </section>
+    <section class="panel tools"><h2>Data tools</h2><p class="muted">Export a backup or restore a backup on this device.</p>
+      <div class="toolrow"><button id="exportBtn" class="secondary">Export backup</button><label class="fileBtn">Import backup<input id="importFile" type="file" accept="application/json"></label><button id="clearBtn" class="danger">Clear all data</button></div>
+    </section>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer>Class XII educational prototype · Local-only data · Camera status is simulated</footer>
+<script src="app.js"></script>
+</body></html>

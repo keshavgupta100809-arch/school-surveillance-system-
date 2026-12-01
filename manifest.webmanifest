@@ -1,0 +1,22 @@
+{
+  "name": "School Surveillance & Safety Record System",
+  "short_name": "School Safety",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#172554",
+  "description": "Class XII mobile safety records demonstration",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
